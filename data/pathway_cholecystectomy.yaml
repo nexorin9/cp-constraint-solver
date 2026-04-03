@@ -1,0 +1,162 @@
+id: cholecystectomy
+name: 胆囊结石腹腔镜胆囊切除术临床路径
+version: "1.0"
+description: 胆囊结石腹腔镜切除术标准临床路径
+
+steps:
+  - id: C01
+    name: 入院评估与病情评估
+    duration_min: 60
+    max_start_offset: 0
+  - id: C02
+    name: 入院常规检查（肝功能、B超等）
+    duration_min: 180
+    max_start_offset: 240
+    requires:
+      - C01
+  - id: C03
+    name: 术前讨论与手术方案确定
+    duration_min: 60
+    max_start_offset: 300
+    requires:
+      - C02
+  - id: C04
+    name: 术前谈话与知情同意
+    duration_min: 45
+    max_start_offset: 360
+    requires:
+      - C03
+  - id: C05
+    name: 术前准备（禁食、备皮、留置管道）
+    duration_min: 60
+    max_start_offset: 420
+    requires:
+      - C04
+  - id: C06
+    name: 手术
+    duration_min: 120
+    max_start_offset: 480
+    requires:
+      - C05
+  - id: C07
+    name: 麻醉复苏与生命体征监测
+    duration_min: 90
+    max_start_offset: 600
+    requires:
+      - C06
+  - id: C08
+    name: 术后抗感染与补液治疗
+    duration_min: 180
+    max_start_offset: 720
+    requires:
+      - C07
+  - id: C09
+    name: 术后恢复与饮食过渡
+    duration_min: 240
+    max_start_offset: 960
+    requires:
+      - C08
+  - id: C10
+    name: 切口换药与出院评估
+    duration_min: 45
+    max_start_offset: 1080
+    requires:
+      - C09
+  - id: C11
+    name: 出院医嘱与随访计划
+    duration_min: 30
+    max_start_offset: 1140
+    requires:
+      - C10
+
+constraints:
+  - type: temporal
+    source_step_id: C01
+    target_step_id: C02
+    min_gap: 30
+    description: 入院检查应在评估完成后30分钟开始
+  - type: temporal
+    source_step_id: C02
+    target_step_id: C03
+    min_gap: 60
+    description: 术前讨论应在检查完成后1小时内完成
+  - type: temporal
+    source_step_id: C03
+    target_step_id: C04
+    min_gap: 30
+    description: 知情同意应在讨论完成后30分钟签署
+  - type: temporal
+    source_step_id: C04
+    target_step_id: C05
+    min_gap: 20
+    description: 术前准备应在签署同意后20分钟开始
+  - type: temporal
+    source_step_id: C05
+    target_step_id: C06
+    min_gap: 30
+    description: 手术应在术前准备完成后30分钟开始
+  - type: temporal
+    source_step_id: C06
+    target_step_id: C07
+    min_gap: 20
+    description: 麻醉复苏应在手术完成后20分钟开始
+  - type: temporal
+    source_step_id: C07
+    target_step_id: C08
+    min_gap: 60
+    description: 术后治疗应在患者清醒后1小时开始
+  - type: temporal
+    source_step_id: C08
+    target_step_id: C09
+    min_gap: 90
+    description: 饮食过渡应在术后补液1.5小时后开始
+  - type: temporal
+    source_step_id: C09
+    target_step_id: C10
+    min_gap: 60
+    description: 出院评估应在恢复期结束后1小时进行
+  - type: temporal
+    source_step_id: C10
+    target_step_id: C11
+    min_gap: 15
+    description: 出院医嘱应在评估完成后15分钟完成
+  - type: mutex
+    source_step_id: C06
+    target_step_id: C01
+    description: 手术期间不可进行入院评估
+  - type: mutex
+    source_step_id: C06
+    target_step_id: C02
+    description: 手术期间不可进行入院检查
+  - type: mutex
+    source_step_id: C06
+    target_step_id: C03
+    description: 手术期间不可进行术前讨论
+  - type: mutex
+    source_step_id: C07
+    target_step_id: C10
+    description: 麻醉复苏期间不可进行出院评估
+  - type: mutex
+    source_step_id: C08
+    target_step_id: C09
+    description: 抗感染治疗期间需待生命体征稳定后方可开始饮食过渡
+  - type: sequential
+    source_step_id: C01
+    target_step_id: C02
+    description: 入院评估完成后才能开始检查
+  - type: sequential
+    source_step_id: C02
+    target_step_id: C03
+    description: 检查完成后才能进行术前讨论
+  - type: sequential
+    source_step_id: C03
+    target_step_id: C04
+    description: 讨论完成后才能进行知情同意
+  - type: sequential
+    source_step_id: C04
+    target_step_id: C05
+    description: 知情同意签署后才能开始术前准备
+  - type: sequential
+    source_step_id: C05
+    target_step_id: C06
+    description: 术前准备完成才能开始手术

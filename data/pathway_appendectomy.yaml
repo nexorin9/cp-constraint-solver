@@ -1,0 +1,147 @@
+id: appendectomy
+name: 急性阑尾炎临床路径（常规版）
+version: "1.0"
+description: 急性阑尾炎腹腔镜切除术临床路径标准版
+
+steps:
+  - id: S01
+    name: 入院评估与病情告知
+    duration_min: 60
+    max_start_offset: 0
+  - id: S02
+    name: 入院常规检查
+    duration_min: 120
+    max_start_offset: 180
+    requires:
+      - S01
+  - id: S03
+    name: 术前评估与手术同意
+    duration_min: 90
+    max_start_offset: 240
+    requires:
+      - S02
+  - id: S04
+    name: 术前准备（禁食、备皮等）
+    duration_min: 60
+    max_start_offset: 300
+    requires:
+      - S03
+  - id: S05
+    name: 手术
+    duration_min: 90
+    max_start_offset: 360
+    requires:
+      - S04
+  - id: S06
+    name: 麻醉复苏
+    duration_min: 60
+    max_start_offset: 480
+    requires:
+      - S05
+  - id: S07
+    name: 术后监测与抗感染治疗
+    duration_min: 120
+    max_start_offset: 600
+    requires:
+      - S06
+  - id: S08
+    name: 术后恢复（早期下床活动）
+    duration_min: 180
+    max_start_offset: 840
+    requires:
+      - S07
+  - id: S09
+    name: 出院评估与医嘱
+    duration_min: 60
+    max_start_offset: 1020
+    requires:
+      - S08
+  - id: S10
+    name: 出院后随访预约
+    duration_min: 30
+    max_start_offset: 1080
+    requires:
+      - S09
+
+constraints:
+  - type: temporal
+    source_step_id: S01
+    target_step_id: S02
+    min_gap: 30
+    description: 入院常规检查应在入院评估完成后30分钟开始
+  - type: temporal
+    source_step_id: S02
+    target_step_id: S03
+    min_gap: 30
+    description: 术前评估应在检查完成后30分钟开始
+  - type: temporal
+    source_step_id: S03
+    target_step_id: S04
+    min_gap: 20
+    description: 术前准备应在手术同意签署后20分钟开始
+  - type: temporal
+    source_step_id: S04
+    target_step_id: S05
+    min_gap: 30
+    description: 手术应在术前准备完成后30分钟开始
+  - type: temporal
+    source_step_id: S05
+    target_step_id: S06
+    min_gap: 15
+    description: 麻醉复苏应在手术完成后15分钟开始
+  - type: temporal
+    source_step_id: S06
+    target_step_id: S07
+    min_gap: 30
+    description: 术后监测应在患者清醒后30分钟开始
+  - type: temporal
+    source_step_id: S07
+    target_step_id: S08
+    min_gap: 60
+    description: 术后恢复应在抗感染治疗后1小时开始
+  - type: temporal
+    source_step_id: S08
+    target_step_id: S09
+    min_gap: 30
+    description: 出院评估应在恢复期结束后30分钟开始
+  - type: temporal
+    source_step_id: S09
+    target_step_id: S10
+    min_gap: 15
+    description: 随访预约应在出院评估完成后15分钟开始
+  - type: mutex
+    source_step_id: S05
+    target_step_id: S01
+    description: 手术期间不可进行入院评估
+  - type: mutex
+    source_step_id: S05
+    target_step_id: S02
+    description: 手术期间不可进行入院检查
+  - type: mutex
+    source_step_id: S05
+    target_step_id: S03
+    description: 手术期间不可进行术前评估
+  - type: mutex
+    source_step_id: S06
+    target_step_id: S09
+    description: 麻醉复苏期间不可进行出院评估
+  - type: mutex
+    source_step_id: S06
+    target_step_id: S10
+    description: 麻醉复苏期间不可进行随访预约
+  - type: sequential
+    source_step_id: S01
+    target_step_id: S02
+    description: 入院评估完成后才能开始检查
+  - type: sequential
+    source_step_id: S02
+    target_step_id: S03
+    description: 检查完成后才能进行术前评估
+  - type: sequential
+    source_step_id: S03
+    target_step_id: S04
+    description: 术前评估完成后才能开始术前准备
+  - type: sequential
+    source_step_id: S04
+    target_step_id: S05
+    description: 术前准备完成后才能开始手术
